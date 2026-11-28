@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CATEGORIES, CATEGORY_FOR_COLOR } from "./annotations";
+import { CATEGORIES, CATEGORY_FOR_COLOR, hasNote } from "./annotations";
 import { HIGHLIGHT_COLORS } from "./preferences";
 
 describe("CATEGORY_FOR_COLOR", () => {
@@ -15,5 +15,14 @@ describe("CATEGORY_FOR_COLOR", () => {
     const used = HIGHLIGHT_COLORS.map((c) => CATEGORY_FOR_COLOR[c]);
     expect(new Set(used).size).toBe(HIGHLIGHT_COLORS.length);
     expect([...used].sort()).toEqual([...CATEGORIES].sort());
+  });
+});
+
+// A highlight with a note is underlined in the reader instead of tinted; blank space is no note.
+describe("hasNote", () => {
+  it("is true only for a note with words in it", () => {
+    expect(hasNote({ note: "Xem lại chương 3" })).toBe(true);
+    expect(hasNote({ note: "" })).toBe(false);
+    expect(hasNote({ note: "  \n " })).toBe(false);
   });
 });

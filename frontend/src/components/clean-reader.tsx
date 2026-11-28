@@ -18,6 +18,7 @@ import {
   blockOf,
   caretAt,
   clearAnnotations,
+  hasNote,
   offsetIn,
   paintAnnotations,
   placeHighlight,
@@ -497,7 +498,7 @@ export function CleanReader({
     if (!article) return;
     let active: Range[] = [];
     let flash: Range[] = [];
-    const painted: { color: Highlight["color"]; range: Range }[] = [];
+    const painted: { color: Highlight["color"]; range: Range; note: boolean }[] = [];
     const issues: Record<string, AnchorIssue> = {};
     let texts: TextBlock[] | null = null;
     const blocksNow = () => (texts ??= readBlocks(article));
@@ -513,7 +514,7 @@ export function CleanReader({
         continue;
       }
       anchors.current.set(h.id, spots);
-      for (const range of ranges) painted.push({ color: h.color, range });
+      for (const range of ranges) painted.push({ color: h.color, range, note: hasNote(h) });
       if (h.id === activeHighlightId) active = ranges;
       if (h.id === flashHighlightId) flash = ranges;
     }

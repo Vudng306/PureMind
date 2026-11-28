@@ -512,6 +512,66 @@ body {
 [data-theme="dark"] .pdf-marks .hl-bg-purple {
   background-color: #e3d8f5;
 }
+/* A highlight with a note is underlined in its color instead of tinted (the colors of COLOR_DOT). */
+::highlight(pm-note-yellow) {
+  text-decoration: underline 2px #d9a92e;
+  text-underline-offset: 3px;
+}
+::highlight(pm-note-green) {
+  text-decoration: underline 2px #5a9e48;
+  text-underline-offset: 3px;
+}
+::highlight(pm-note-blue) {
+  text-decoration: underline 2px #4f86cc;
+  text-underline-offset: 3px;
+}
+::highlight(pm-note-pink) {
+  text-decoration: underline 2px #d0628d;
+  text-underline-offset: 3px;
+}
+::highlight(pm-note-purple) {
+  text-decoration: underline 2px #8a6bc6;
+  text-underline-offset: 3px;
+}
+[data-theme="dark"] ::highlight(pm-note-yellow) {
+  text-decoration-color: #e8c25e;
+}
+[data-theme="dark"] ::highlight(pm-note-green) {
+  text-decoration-color: #86c473;
+}
+[data-theme="dark"] ::highlight(pm-note-blue) {
+  text-decoration-color: #7eaee6;
+}
+[data-theme="dark"] ::highlight(pm-note-pink) {
+  text-decoration-color: #e58cae;
+}
+[data-theme="dark"] ::highlight(pm-note-purple) {
+  text-decoration-color: #b096e0;
+}
+/* On the PDF page (printed paper in every theme) the line sits under the passage's box. */
+.pdf-mark.pdf-mark-note {
+  background: none;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--hl-line);
+}
+.pdf-mark-note.hl-line-yellow {
+  --hl-line: #d9a92e;
+}
+.pdf-mark-note.hl-line-green {
+  --hl-line: #5a9e48;
+}
+.pdf-mark-note.hl-line-blue {
+  --hl-line: #4f86cc;
+}
+.pdf-mark-note.hl-line-pink {
+  --hl-line: #d0628d;
+}
+.pdf-mark-note.hl-line-purple {
+  --hl-line: #8a6bc6;
+}
+.pdf-mark-note.pdf-mark-active {
+  box-shadow: inset 0 -3px 0 rgb(var(--accent));
+}
 ::highlight(pm-hl-active) {
   text-decoration: underline 2px rgb(var(--accent));
   text-underline-offset: 4px;
