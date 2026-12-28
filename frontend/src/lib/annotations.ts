@@ -471,26 +471,17 @@ export function placeHighlight(
   return placed;
 }
 
-/** A highlight with a note is drawn underlined instead of tinted, in both readers. */
-export function hasNote(h: Pick<Highlight, "note">): boolean {
-  return h.note.trim().length > 0;
-}
-
-/** Paint highlights by color (ones with a note underlined, the rest tinted); the active one also gets an
- * underline, `flash` a short strong tint. */
+/** Paint highlights by color; the active one also gets an underline, `flash` a short strong tint. */
 export function paintAnnotations(
-  ranges: { color: HighlightColor; range: Range; note?: boolean }[],
+  ranges: { color: HighlightColor; range: Range }[],
   active: Range | Range[] | null,
   flash: Range | Range[] | null = null,
 ) {
   if (!supportsHighlights()) return;
   for (const color of HIGHLIGHT_COLORS) {
-    const tinted = new Highlight(...ranges.filter((r) => r.color === color && !r.note).map((r) => r.range));
-    tinted.priority = 0;
-    CSS.highlights.set(`pm-hl-${color}`, tinted);
-    const noted = new Highlight(...ranges.filter((r) => r.color === color && r.note).map((r) => r.range));
-    noted.priority = 0;
-    CSS.highlights.set(`pm-note-${color}`, noted);
+    const hl = new Highlight(...ranges.filter((r) => r.color === color).map((r) => r.range));
+    hl.priority = 0;
+    CSS.highlights.set(`pm-hl-${color}`, hl);
   }
   const activeRanges = [active ?? []].flat();
   const flashRanges = [flash ?? []].flat();
@@ -508,14 +499,12 @@ export function paintAnnotations(
 
 export function clearAnnotations() {
   if (!supportsHighlights()) return;
-  for (const color of HIGHLIGHT_COLORS) {
-    CSS.highlights.delete(`pm-hl-${color}`);
-    CSS.highlights.delete(`pm-note-${color}`);
-  }
+  for (const color of HIGHLIGHT_COLORS) CSS.highlights.delete(`pm-hl-${color}`);
   CSS.highlights.delete("pm-hl-active");
   CSS.highlights.delete("pm-hl-flash");
 }
 
+/** Caret position under the pointer (Chrome/Safari use caretRangeFromPoint, Firefox caretPositionFromPoint). */
 export function caretAt(x: number, y: number): { node: Node; offset: number } | null {
   const doc = document as Document & {
     caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null;

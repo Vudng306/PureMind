@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import "pdfjs-dist/web/pdf_viewer.css";
 
-import { hasNote, pdfPlaces, type Highlight } from "@/lib/annotations";
+import { pdfPlaces, type Highlight } from "@/lib/annotations";
 import { API_URL, authHeader } from "@/lib/api";
 import type { SourceBox } from "@/lib/documents";
 import { clearHighlights, findMatches, findRanges, paintHighlights, scrollRangeIntoView } from "@/lib/find";
@@ -60,8 +60,6 @@ interface Mark {
   id: string;
   color: HighlightColor;
   rects: PdfRect[];
-  /** Has a note: underlined, not tinted. */
-  note: boolean;
   active: boolean;
   flash: boolean;
 }
@@ -149,7 +147,7 @@ function PageView({
           m.rects.map((r, i) => (
             <span
               key={`${m.id}-${i}`}
-              className={`pdf-mark ${m.note ? `pdf-mark-note hl-line-${m.color}` : `hl-bg-${m.color}`}${m.active ? " pdf-mark-active" : ""}${m.flash ? " pdf-mark-flash" : ""}`}
+              className={`pdf-mark hl-bg-${m.color}${m.active ? " pdf-mark-active" : ""}${m.flash ? " pdf-mark-flash" : ""}`}
               style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` }}
             />
           )),
@@ -723,7 +721,7 @@ export function PdfViewer({
     for (const h of highlights) {
       for (const { page, rects } of pdfPlaces(h)) {
         const list = out.get(page) ?? [];
-        list.push({ id: h.id, color: h.color, rects, note: hasNote(h), active: h.id === activeHighlightId, flash: h.id === flashHighlightId });
+        list.push({ id: h.id, color: h.color, rects, active: h.id === activeHighlightId, flash: h.id === flashHighlightId });
         out.set(page, list);
       }
     }
